@@ -1,0 +1,279 @@
+table FactTaxiDaily
+	lineageTag: d6e7cab0-955d-4596-8cf2-a80ad0c863db
+	sourceLineageTag: [dbo].[FactTaxiDaily]
+
+	measure 'Total Trips' = SUM(FactTaxiDaily[TotalTrips])
+		formatString: #,0
+		lineageTag: fb6a9b57-b129-486b-a6e1-966375b4dfc9
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Avg Trips Per Day' =
+			
+			DIVIDE(
+			    [Total Trips],
+			    DISTINCTCOUNT(FactTaxiDaily[DateKey])
+			)
+		lineageTag: 70c328f0-26ff-4a01-aabb-7be788015bb4
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Revenue USD' = SUM(FactTaxiDaily[TotalRevenueUSD])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 0d82a9ed-385f-4d6a-acb6-75b4d031c6be
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Total Revenue EUR' = SUM(FactTaxiDaily[TotalRevenueEUR])
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 792fcd7b-d2b6-495e-912e-909fd3721be8
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Avg Fare USD' =
+			
+			DIVIDE(
+			    SUM(FactTaxiDaily[TotalFareUSD]),
+			    [Total Trips]
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 758f285c-828a-4100-ac9e-b34e19344065
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Avg Revenue Per Trip USD' =
+			
+			DIVIDE(
+			    [Total Revenue USD],
+			    [Total Trips]
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: d0b79917-2b8e-4fa4-9514-1adf35e907bc
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Avg Revenue Per Trip EUR' =
+			
+			DIVIDE(
+			    [Total Revenue EUR],
+			    [Total Trips]
+			)
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: f6586140-c297-40e3-b162-77db90fa610c
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 20e02824-51f6-4c96-a11a-0e7d3d23da09
+		sourceLineageTag: DateKey
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PickupZoneKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 97205ecf-be94-433c-94b5-e8756ee81dcb
+		sourceLineageTag: PickupZoneKey
+		summarizeBy: none
+		sourceColumn: PickupZoneKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalTrips
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: eb23da61-7951-47c0-9a0e-93385183519e
+		sourceLineageTag: TotalTrips
+		summarizeBy: sum
+		sourceColumn: TotalTrips
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalPassengers
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 0ab8dc3d-e3de-4eac-9899-92ec5eefb3cd
+		sourceLineageTag: TotalPassengers
+		summarizeBy: sum
+		sourceColumn: TotalPassengers
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalDistanceMiles
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: f0714f20-e480-4a9d-9da1-c7f34ce59986
+		sourceLineageTag: TotalDistanceMiles
+		summarizeBy: sum
+		sourceColumn: TotalDistanceMiles
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgDistanceMiles
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(10, 2)
+		lineageTag: 478622d5-2007-4154-8b4c-d3db5d0bcaf8
+		sourceLineageTag: AvgDistanceMiles
+		summarizeBy: sum
+		sourceColumn: AvgDistanceMiles
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column AvgDurationMinutes
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(10, 2)
+		lineageTag: caf93b0d-712c-4132-9ee1-ae7f972d1f6a
+		sourceLineageTag: AvgDurationMinutes
+		summarizeBy: sum
+		sourceColumn: AvgDurationMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column TotalFareUSD
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 7f67df78-2940-4825-a054-5f21333c9264
+		sourceLineageTag: TotalFareUSD
+		summarizeBy: sum
+		sourceColumn: TotalFareUSD
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column TotalTipUSD
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		sourceProviderType: decimal(18, 2)
+		lineageTag: f78d91c7-498e-4b4b-8f4a-d21a3624c1ad
+		sourceLineageTag: TotalTipUSD
+		summarizeBy: sum
+		sourceColumn: TotalTipUSD
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column TotalRevenueUSD
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 43cbd515-2378-47a1-912f-2b3ff65c4ab1
+		sourceLineageTag: TotalRevenueUSD
+		summarizeBy: sum
+		sourceColumn: TotalRevenueUSD
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column AvgFareUSD
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		sourceProviderType: decimal(10, 2)
+		lineageTag: edb832a0-a901-4cb3-9a32-b31264626cdb
+		sourceLineageTag: AvgFareUSD
+		summarizeBy: sum
+		sourceColumn: AvgFareUSD
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column AvgRevenueUSD
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		sourceProviderType: decimal(10, 2)
+		lineageTag: 5eda633f-e2a8-44b6-9b61-720962ddfc34
+		sourceLineageTag: AvgRevenueUSD
+		summarizeBy: sum
+		sourceColumn: AvgRevenueUSD
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column TotalRevenueEUR
+		dataType: double
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 502ffd46-bb43-44ef-9d47-824fded433a4
+		sourceLineageTag: TotalRevenueEUR
+		summarizeBy: sum
+		sourceColumn: TotalRevenueEUR
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvgRevenueEUR
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		sourceProviderType: decimal(10, 2)
+		lineageTag: 4f49a94e-7965-4214-b74a-01fd826ff8cb
+		sourceLineageTag: AvgRevenueEUR
+		summarizeBy: sum
+		sourceColumn: AvgRevenueEUR
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactTaxiDaily = entity
+		mode: directLake
+		source
+			entityName: FactTaxiDaily
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

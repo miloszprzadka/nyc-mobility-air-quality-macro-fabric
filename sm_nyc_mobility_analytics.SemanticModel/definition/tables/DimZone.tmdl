@@ -1,0 +1,54 @@
+table DimZone
+	lineageTag: cc87f23f-4daa-4d76-b587-48416297c377
+	sourceLineageTag: [dbo].[DimZone]
+
+	column ZoneKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 31bbe971-f568-49f0-a796-e9ff611bc7ba
+		sourceLineageTag: ZoneKey
+		summarizeBy: none
+		sourceColumn: ZoneKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Borough
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: fc8aada2-b1ae-4e4d-978e-e4c424655f5b
+		sourceLineageTag: Borough
+		summarizeBy: none
+		sourceColumn: Borough
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zone
+		dataType: string
+		sourceProviderType: varchar(255)
+		lineageTag: feda5fb9-0fab-4856-9794-f16ebd666b88
+		sourceLineageTag: Zone
+		summarizeBy: none
+		sourceColumn: Zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column ServiceZone
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: a196a06b-87cf-4a52-8dad-c0d27e6b9b5a
+		sourceLineageTag: ServiceZone
+		summarizeBy: none
+		sourceColumn: ServiceZone
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimZone = entity
+		mode: directLake
+		source
+			entityName: DimZone
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

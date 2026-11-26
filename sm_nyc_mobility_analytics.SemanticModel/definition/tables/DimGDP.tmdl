@@ -1,0 +1,56 @@
+table DimGDP
+	lineageTag: 020b912a-5b2e-4ba5-bcee-5b2889922939
+	sourceLineageTag: [dbo].[DimGDP]
+
+	measure 'USA GDP USD' = MAX(DimGDP[GDPUSD])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 5b2a68fa-1e71-4952-b6db-fea37ad8d5e9
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column GDPYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 8be62596-4a7e-497c-82b6-4c49ddcb8917
+		sourceLineageTag: GDPYear
+		summarizeBy: none
+		sourceColumn: GDPYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryISO3
+		dataType: string
+		sourceProviderType: varchar(10)
+		lineageTag: fa689233-4058-417f-9e0f-75b60f337cba
+		sourceLineageTag: CountryISO3
+		summarizeBy: none
+		sourceColumn: CountryISO3
+
+		annotation SummarizationSetBy = Automatic
+
+	column GDPUSD
+		dataType: double
+		sourceProviderType: decimal(24, 2)
+		lineageTag: cb719e33-3023-43d6-a1fd-79ddb804c002
+		sourceLineageTag: GDPUSD
+		summarizeBy: none
+		sourceColumn: GDPUSD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition DimGDP = entity
+		mode: directLake
+		source
+			entityName: DimGDP
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

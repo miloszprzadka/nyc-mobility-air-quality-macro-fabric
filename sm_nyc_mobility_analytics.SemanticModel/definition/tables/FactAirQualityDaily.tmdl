@@ -1,0 +1,165 @@
+table FactAirQualityDaily
+	lineageTag: c59db05d-7024-47d9-985e-4b22e9e0b1c0
+	sourceLineageTag: [dbo].[FactAirQualityDaily]
+
+	measure 'Avg PM2.5' =
+			
+			CALCULATE(
+			    AVERAGE(FactAirQualityDaily[AvgPollutantValue]),
+			    FactAirQualityDaily[ParameterName] = "pm25"
+			)
+		formatString: #,0.00
+		lineageTag: 32f82144-5c98-4ade-8845-9ef60a4f916e
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Avg O3' =
+			
+			CALCULATE(
+			    AVERAGE(FactAirQualityDaily[AvgPollutantValue]),
+			    FactAirQualityDaily[ParameterName] = "o3"
+			)
+		formatString: #,0.00
+		lineageTag: f35761d6-6b6b-4bf9-83df-4314a54f0675
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: b40753c5-e8d9-41fc-b68b-aac4d89fff12
+		sourceLineageTag: DateKey
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocationID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: f3d924c8-2a4e-4094-9da9-e03fdad626cb
+		sourceLineageTag: LocationID
+		summarizeBy: count
+		sourceColumn: LocationID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocationName
+		dataType: string
+		sourceProviderType: varchar(255)
+		lineageTag: 9ed078e3-5087-4047-a7e8-970d1a98f8c7
+		sourceLineageTag: LocationName
+		summarizeBy: none
+		sourceColumn: LocationName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitude
+		dataType: double
+		sourceProviderType: decimal(9, 6)
+		lineageTag: b3cf1619-afbc-44f0-8408-0851c7cd1f7d
+		sourceLineageTag: Latitude
+		summarizeBy: sum
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Longitude
+		dataType: double
+		sourceProviderType: decimal(9, 6)
+		lineageTag: 67d57d70-392b-4f95-81d8-e3451e71f75a
+		sourceLineageTag: Longitude
+		summarizeBy: sum
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ParameterName
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: 5eadb178-7b45-40eb-b3ce-6016119fe97e
+		sourceLineageTag: ParameterName
+		summarizeBy: none
+		sourceColumn: ParameterName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Units
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: 75d95573-67b0-4c79-8325-5b7cd8d25017
+		sourceLineageTag: Units
+		summarizeBy: none
+		sourceColumn: Units
+
+		annotation SummarizationSetBy = Automatic
+
+	column MeasurementCount
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: ac9ea1c1-08dd-4f29-ba20-9ef80b4ac0bf
+		sourceLineageTag: MeasurementCount
+		summarizeBy: sum
+		sourceColumn: MeasurementCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvgPollutantValue
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(12, 4)
+		lineageTag: 6d51172d-cc77-466d-86c4-aa6c51d9850c
+		sourceLineageTag: AvgPollutantValue
+		summarizeBy: sum
+		sourceColumn: AvgPollutantValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column MinPollutantValue
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(12, 4)
+		lineageTag: d7d1a868-7e18-498d-a4f9-0cc04f73eccf
+		sourceLineageTag: MinPollutantValue
+		summarizeBy: sum
+		sourceColumn: MinPollutantValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column MaxPollutantValue
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(12, 4)
+		lineageTag: 740ff0c8-7c63-4008-bb4d-8829773681ee
+		sourceLineageTag: MaxPollutantValue
+		summarizeBy: sum
+		sourceColumn: MaxPollutantValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	partition FactAirQualityDaily = entity
+		mode: directLake
+		source
+			entityName: FactAirQualityDaily
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

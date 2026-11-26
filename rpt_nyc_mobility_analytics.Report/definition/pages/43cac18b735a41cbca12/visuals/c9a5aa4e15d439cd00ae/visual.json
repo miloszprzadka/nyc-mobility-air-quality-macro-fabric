@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c9a5aa4e15d439cd00ae",
+  "position": {
+    "x": 0,
+    "y": 539.7379912663755,
+    "z": 2,
+    "height": 540.78602620087338,
+    "width": 1920,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimGDP"
+                    }
+                  },
+                  "Property": "GDPYear"
+                }
+              },
+              "queryRef": "DimGDP.GDPYear",
+              "nativeQueryRef": "GDPYear",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimGDP"
+                    }
+                  },
+                  "Property": "USA GDP USD"
+                }
+              },
+              "queryRef": "DimGDP.USA GDP USD",
+              "nativeQueryRef": "USA GDP USD"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimGDP"
+                  }
+                },
+                "Property": "USA GDP USD"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "be5f62fbd74e61408d3a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimGDP"
+              }
+            },
+            "Property": "GDPYear"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7f09fcbd35cc57b7820d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimGDP"
+              }
+            },
+            "Property": "USA GDP USD"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "aba42e01009addb249e5",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 104.80349344978166,
+    "width": 1920,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTaxiDaily"
+                    }
+                  },
+                  "Property": "Total Revenue USD"
+                }
+              },
+              "queryRef": "FactTaxiDaily.Total Revenue USD",
+              "nativeQueryRef": "Total Revenue USD"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTaxiDaily"
+                    }
+                  },
+                  "Property": "Avg Revenue Per Trip USD"
+                }
+              },
+              "queryRef": "FactTaxiDaily.Avg Revenue Per Trip USD",
+              "nativeQueryRef": "Avg Revenue Per Trip USD"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTaxiDaily"
+                    }
+                  },
+                  "Property": "Avg Revenue Per Trip EUR"
+                }
+              },
+              "queryRef": "FactTaxiDaily.Avg Revenue Per Trip EUR",
+              "nativeQueryRef": "Avg Revenue Per Trip EUR"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTaxiDaily"
+                    }
+                  },
+                  "Property": "Total Revenue EUR"
+                }
+              },
+              "queryRef": "FactTaxiDaily.Total Revenue EUR",
+              "nativeQueryRef": "Total Revenue EUR"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "215446874049ced07b2e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTaxiDaily"
+              }
+            },
+            "Property": "Total Revenue USD"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "c519b900ba0cb119e29a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTaxiDaily"
+              }
+            },
+            "Property": "Total Revenue EUR"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "12c016fbb7a6d3e391bd",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTaxiDaily"
+              }
+            },
+            "Property": "Avg Revenue Per Trip USD"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e0505cd677c25c280e4a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTaxiDaily"
+              }
+            },
+            "Property": "Avg Revenue Per Trip EUR"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

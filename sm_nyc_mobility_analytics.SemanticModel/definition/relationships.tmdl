@@ -1,0 +1,22 @@
+relationship c77253e9-c121-fb4c-d7c8-b95fc6e39d4a
+	fromColumn: FactTaxiDaily.DateKey
+	toColumn: DimDate.DateKey
+
+relationship 28acc942-4580-7aa5-d6b9-0642d8947421
+	fromColumn: FactAirQualityDaily.DateKey
+	toColumn: DimDate.DateKey
+
+relationship a6527fcd-e33c-5ca8-5f20-b5b14383cb3b
+	fromColumn: FactTaxiDaily.PickupZoneKey
+	toColumn: DimZone.ZoneKey
+
+relationship 7c5a099a-b8d7-9e05-d880-c1a77b892e73
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: DimDate.DateKey
+	toColumn: DimFX.DateKey
+
+relationship 0d8497fa-68af-92cb-3b79-8ad5be96e917
+	fromColumn: DimDate.Year
+	toColumn: DimGDP.GDPYear
+

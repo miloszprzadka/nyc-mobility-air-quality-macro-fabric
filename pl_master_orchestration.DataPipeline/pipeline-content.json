@@ -1,0 +1,187 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "parameters": {
+            "months": [
+              "01",
+              "02",
+              "03",
+              "04",
+              "05",
+              "06",
+              "07",
+              "08",
+              "09",
+              "10",
+              "11",
+              "12"
+            ]
+          },
+          "waitOnCompletion": true,
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "pipelineId": "362badea-ab75-bbe9-4cef-20b85a750807",
+          "operationType": "InvokeFabricPipeline"
+        },
+        "externalReferences": {
+          "connection": "99cd9a7f-530d-4196-b662-554b2a0e1437"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "PL_Bronze_Ingest_NYC_Taxi",
+        "dependsOn": []
+      },
+      {
+        "type": "RefreshDataflow",
+        "typeProperties": {
+          "dataflowId": "d12c3da9-96b3-b273-4436-7d705a377314",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "notifyOption": "NoNotification",
+          "dataflowType": "DataflowFabric",
+          "executeMashupQueriesOnly": true
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "DF_Bronze_Ingest_External_APIs",
+        "dependsOn": []
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "70844d9f-0911-9a74-4ef2-f00406d040b4",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "NB_Silver_Transform_NYC_Taxi",
+        "dependsOn": [
+          {
+            "activity": "PL_Bronze_Ingest_NYC_Taxi",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "748cc718-b654-aee9-47a7-8fcc8ef77b4b",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "NB_Silver_Transform_External_Data",
+        "dependsOn": [
+          {
+            "activity": "DF_Bronze_Ingest_External_APIs",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Script",
+        "typeProperties": {
+          "scripts": [
+            {
+              "text": {
+                "value": "TRUNCATE TABLE dbo.DimDate;\nINSERT INTO dbo.DimDate\nSELECT\n    CAST(FORMAT(fx_date, 'yyyyMMdd') AS INT) AS DateKey,\n    CAST(fx_date AS DATE) AS FullDate,\n    DATEPART(YEAR, fx_date) AS [Year],\n    DATEPART(QUARTER, fx_date) AS [Quarter],\n    DATEPART(MONTH, fx_date) AS [Month],\n    CAST(DATENAME(MONTH, fx_date) AS VARCHAR(30)) AS MonthName,\n    DATEPART(DAY, fx_date) AS DayOfMonth,\n    DATEPART(WEEKDAY, fx_date) AS DayOfWeek,\n    CAST(DATENAME(WEEKDAY, fx_date) AS VARCHAR(30)) AS DayName,\n    CASE WHEN DATENAME(WEEKDAY, fx_date) IN ('Saturday', 'Sunday') THEN 1 ELSE 0 END AS IsWeekend\nFROM lakehouse_silver.dbo.ecb_fx_silver;\n\nTRUNCATE TABLE dbo.DimZone;\nINSERT INTO dbo.DimZone\nSELECT\n    CAST(location_id AS INT) AS ZoneKey,\n    CAST(borough AS VARCHAR(100)) AS Borough,\n    CAST(zone AS VARCHAR(255)) AS Zone,\n    CAST(service_zone AS VARCHAR(100)) AS ServiceZone\nFROM lakehouse_silver.dbo.taxi_zones_silver;\n\nTRUNCATE TABLE dbo.DimFX;\nINSERT INTO dbo.DimFX\nSELECT\n    CAST(FORMAT(fx_date, 'yyyyMMdd') AS INT) AS DateKey,\n    CAST(fx_date AS DATE) AS FXDate,\n    CAST(currency AS VARCHAR(10)) AS Currency,\n    CAST(currency_denom AS VARCHAR(10)) AS CurrencyDenom,\n    CAST(usd_per_eur_rate AS DECIMAL(18, 6)) AS USDPerEURRate,\n    CAST(eur_per_usd_rate AS DECIMAL(18, 6)) AS EURPerUSDRate,\n    CAST(is_business_day AS BIT) AS IsBusinessDay\nFROM lakehouse_silver.dbo.ecb_fx_silver;\n\nTRUNCATE TABLE dbo.DimGDP;\nINSERT INTO dbo.DimGDP\nSELECT\n    CAST(gdp_year AS INT) AS GDPYear,\n    CAST(country_iso3 AS VARCHAR(10)) AS CountryISO3,\n    CAST(gdp_usd AS DECIMAL(24, 2)) AS GDPUSD\nFROM lakehouse_silver.dbo.worldbank_gdp_silver;\nTRUNCATE TABLE dbo.FactTaxiDaily;\nINSERT INTO dbo.FactTaxiDaily\nSELECT\n    CAST(FORMAT(t.pickup_date, 'yyyyMMdd') AS INT) AS DateKey,\n    CAST(t.pu_location_id AS INT) AS PickupZoneKey,\n    COUNT(*) AS TotalTrips,\n    SUM(CAST(t.passenger_count AS BIGINT)) AS TotalPassengers,\n    CAST(SUM(t.trip_distance) AS DECIMAL(18, 2)) AS TotalDistanceMiles,\n    CAST(AVG(t.trip_distance) AS DECIMAL(10, 2)) AS AvgDistanceMiles,\n    CAST(AVG(t.trip_duration_minutes) AS DECIMAL(10, 2)) AS AvgDurationMinutes,\n    CAST(SUM(t.fare_amount) AS DECIMAL(18, 2)) AS TotalFareUSD,\n    CAST(SUM(t.tip_amount) AS DECIMAL(18, 2)) AS TotalTipUSD,\n    CAST(SUM(t.total_amount) AS DECIMAL(18, 2)) AS TotalRevenueUSD,\n    CAST(AVG(t.fare_amount) AS DECIMAL(10, 2)) AS AvgFareUSD,\n    CAST(AVG(t.total_amount) AS DECIMAL(10, 2)) AS AvgRevenueUSD,\n    CAST(SUM(t.total_amount * fx.EURPerUSDRate) AS DECIMAL(18, 2)) AS TotalRevenueEUR,\n    CAST(AVG(t.total_amount * fx.EURPerUSDRate) AS DECIMAL(10, 2)) AS AvgRevenueEUR\nFROM lakehouse_silver.dbo.nyc_taxi_silver t\nINNER JOIN dbo.DimFX fx\n    ON t.pickup_date = fx.FXDate\nGROUP BY\n    CAST(FORMAT(t.pickup_date, 'yyyyMMdd') AS INT),\n    CAST(t.pu_location_id AS INT);\nTRUNCATE TABLE dbo.FactAirQualityDaily;\nINSERT INTO dbo.FactAirQualityDaily\nSELECT\n    CAST(FORMAT(measurement_date, 'yyyyMMdd') AS INT) AS DateKey,\n    CAST(location_id AS INT) AS LocationID,\n    CAST(location_name AS VARCHAR(255)) AS LocationName,\n    CAST(latitude AS DECIMAL(9, 6)) AS Latitude,\n    CAST(longitude AS DECIMAL(9, 6)) AS Longitude,\n    CAST(parameter_name AS VARCHAR(50)) AS ParameterName,\n    CAST(units AS VARCHAR(50)) AS Units,\n    COUNT(*) AS MeasurementCount,\n    CAST(AVG(measurement_value) AS DECIMAL(12, 4)) AS AvgPollutantValue,\n    CAST(MIN(measurement_value) AS DECIMAL(12, 4)) AS MinPollutantValue,\n    CAST(MAX(measurement_value) AS DECIMAL(12, 4)) AS MaxPollutantValue\nFROM lakehouse_silver.dbo.openaq_silver\nGROUP BY\n    CAST(FORMAT(measurement_date, 'yyyyMMdd') AS INT),\n    CAST(location_id AS INT),\n    CAST(location_name AS VARCHAR(255)),\n    CAST(latitude AS DECIMAL(9, 6)),\n    CAST(longitude AS DECIMAL(9, 6)),\n    CAST(parameter_name AS VARCHAR(50)),\n    CAST(units AS VARCHAR(50));",
+                "type": "Expression"
+              },
+              "type": "NonQuery"
+            }
+          ],
+          "scriptBlockExecutionTimeout": "02:00:00"
+        },
+        "linkedService": {
+          "name": "warehouse_gold",
+          "properties": {
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "artifactId": "2e316918-cf22-9165-42de-8f3e7f4568ce",
+              "endpoint": "ejcx3mvhp2gu3heblazy7mhlzi-hpy4c5ihlzke5acdhun7kfhbz4.datawarehouse.fabric.microsoft.com",
+              "workspaceId": "00000000-0000-0000-0000-000000000000"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "SQL_Gold_Rebuild_Star_Schema",
+        "dependsOn": [
+          {
+            "activity": "NB_Silver_Transform_External_Data",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          },
+          {
+            "activity": "NB_Silver_Transform_NYC_Taxi",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "PBISemanticModelRefresh",
+        "typeProperties": {
+          "method": "POST",
+          "groupId": "00000000-0000-0000-0000-000000000000",
+          "datasetId": "f8979060-e6ff-a001-49e3-3782428b1abc",
+          "commitMode": "Transactional",
+          "waitOnCompletion": true,
+          "operationType": "SemanticModelRefresh"
+        },
+        "externalReferences": {
+          "connection": "c283b9f9-b06c-48aa-bee5-d3ee9ce7c9e8"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "PBI_Gold_Refresh_Semantic_Model",
+        "dependsOn": [
+          {
+            "activity": "SQL_Gold_Rebuild_Star_Schema",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

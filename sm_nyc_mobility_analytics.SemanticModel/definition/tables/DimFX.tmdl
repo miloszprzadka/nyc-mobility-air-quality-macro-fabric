@@ -1,0 +1,90 @@
+table DimFX
+	lineageTag: 1879ca3d-50af-4610-b703-8635fdbd8347
+	sourceLineageTag: [dbo].[DimFX]
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: ecf69c0b-f77d-4ac6-87ae-91311c7b3517
+		sourceLineageTag: DateKey
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FXDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 1e70b591-085d-4b93-925f-c10485ee2771
+		sourceLineageTag: FXDate
+		summarizeBy: none
+		sourceColumn: FXDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Currency
+		dataType: string
+		sourceProviderType: varchar(10)
+		lineageTag: 3f90b208-75e4-42e8-8d28-55f73d726de8
+		sourceLineageTag: Currency
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrencyDenom
+		dataType: string
+		sourceProviderType: varchar(10)
+		lineageTag: 7310458f-0b95-408a-8391-46d603d9aca0
+		sourceLineageTag: CurrencyDenom
+		summarizeBy: none
+		sourceColumn: CurrencyDenom
+
+		annotation SummarizationSetBy = Automatic
+
+	column USDPerEURRate
+		dataType: double
+		sourceProviderType: decimal(18, 6)
+		lineageTag: 87b4d106-06c0-4730-a03b-1eca67771785
+		sourceLineageTag: USDPerEURRate
+		summarizeBy: sum
+		sourceColumn: USDPerEURRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EURPerUSDRate
+		dataType: double
+		sourceProviderType: decimal(18, 6)
+		lineageTag: f54017eb-a0c4-4e62-b823-b7c56a1f2db1
+		sourceLineageTag: EURPerUSDRate
+		summarizeBy: sum
+		sourceColumn: EURPerUSDRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsBusinessDay
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 134d79c1-c6ae-4d1c-b40a-dbb95d77bc95
+		sourceLineageTag: IsBusinessDay
+		summarizeBy: none
+		sourceColumn: IsBusinessDay
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimFX = entity
+		mode: directLake
+		source
+			entityName: DimFX
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

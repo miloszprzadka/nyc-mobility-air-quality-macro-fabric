@@ -1,0 +1,76 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "df_ingest_external_apis",
+  "queryGroups": [],
+  "documentLocale": "pl-PL",
+  "queriesMetadata": {
+    "Param_OpenAqApiKey": {
+      "queryId": "71ad2f8d-52f3-4f4a-afd6-42f8b5add1ab",
+      "queryName": "Param_OpenAqApiKey",
+      "loadEnabled": false
+    },
+    "Raw_Ecb_Fx": {
+      "queryId": "ac08f8b0-7d25-4918-a661-55c7e995c598",
+      "queryName": "Raw_Ecb_Fx",
+      "loadEnabled": false
+    },
+    "Raw_Ecb_Fx_DataDestination": {
+      "queryId": "d6312dcc-3ba9-4d5b-9f6f-3a8f04effd6f",
+      "queryName": "Raw_Ecb_Fx_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "Raw_OpenAQ_Measurments": {
+      "queryId": "622678aa-9f4c-49ef-9a60-c4ddb703d760",
+      "queryName": "Raw_OpenAQ_Measurments",
+      "loadEnabled": false
+    },
+    "Raw_OpenAQ_Measurments_DataDestination": {
+      "queryId": "a8166fe0-6443-41c6-8430-456d1602e72e",
+      "queryName": "Raw_OpenAQ_Measurments_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "Raw_OpenAQ_Sensors": {
+      "queryId": "3327a78e-df86-49ef-b5af-97abc23895b6",
+      "queryName": "Raw_OpenAQ_Sensors",
+      "loadEnabled": false
+    },
+    "Raw_Worldbank_Gdp": {
+      "queryId": "23fbf77d-2a01-43f4-8ea3-149f5ff3bc5d",
+      "queryName": "Raw_Worldbank_Gdp",
+      "loadEnabled": false
+    },
+    "Raw_Worldbank_Gdp_DataDestination": {
+      "queryId": "a3c13a6e-208f-4795-9bcd-6b16c860df8c",
+      "queryName": "Raw_Worldbank_Gdp_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "https://api.openaq.org/",
+      "kind": "Web",
+      "connectionId": "{\"ClusterId\":\"327e7305-7d40-4fe5-8c39-ed6740e0b53a\",\"DatasourceId\":\"70a468ea-161c-4066-989c-0cf6c773326c\"}"
+    },
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"327e7305-7d40-4fe5-8c39-ed6740e0b53a\",\"DatasourceId\":\"051195a5-c472-4d38-aa74-61e881187f95\"}"
+    },
+    {
+      "path": "https://api.worldbank.org/v2/country/USA/indicator/NY.GDP.MKTP.CD",
+      "kind": "Web",
+      "connectionId": "{\"ClusterId\":\"327e7305-7d40-4fe5-8c39-ed6740e0b53a\",\"DatasourceId\":\"88cefd8f-3e0d-4fcc-a2d1-c71dbd8c068b\"}"
+    },
+    {
+      "path": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A",
+      "kind": "Web",
+      "connectionId": "{\"ClusterId\":\"327e7305-7d40-4fe5-8c39-ed6740e0b53a\",\"DatasourceId\":\"71723607-a095-462b-8fe5-b00e0fb4b3f4\"}"
+    }
+  ]
+}
